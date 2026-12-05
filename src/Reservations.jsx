@@ -1,12 +1,17 @@
 import {useReservations} from "./useReservations";
 import {Link} from 'react-router-dom';
 
-import {reservationReducer} from './reservationReducer.js'
+import {reservationReducer} from './reservationReducer.js';
+
+import {useSelector, useDispatch} from "react-redux";
 
 export default function Reservations(){
-    const {reservations : listeReservation,
-        chargement : loading,
-        erreur : error} = useReservations("/reservations.json");
+    const listeReservation = useSelector(state => state.reservations);
+    const dispatch = useDispatch();
+
+    const total = listeReservation.reduce((somme,r) => {
+        return somme + Number(r.total);
+        },0);
 
     const renommage = {
         type: "rerservations/renommer",
@@ -14,9 +19,7 @@ export default function Reservations(){
         };
 
     function renommageClick(){
-        const resultat = reservationReducer(listeReservation, renommage);
-        console.log("avant "+listeReservation.find(r=>r.id===102)?.nom);
-        console.log("après "+resultat.find(re=>re.id===102)?.nom);
+        dispatch(renommage);
         }
 
     const suppression = {
@@ -28,6 +31,15 @@ export default function Reservations(){
             const resultat = reservationReducer(listeReservation, suppression);
             console.log("avant "+listeReservation.length);
             console.log("après "+resultat.length);
+            }
+
+    const ajouter = {
+            type: "rerservations/ajouter",
+            payload: {id: 103, nom : "Doha", total : 500}
+            };
+
+    function ajouterClick(){
+            dispatch(ajouter);
             }
 
     return (
@@ -42,6 +54,11 @@ export default function Reservations(){
                     type="button"
                     onClick={suppressionClick}
                 > Supprimer</button>
+                <button
+                    type="button"
+                    onClick={ajouterClick}
+                > Ajouter</button>
+                <p> Total des réservations : {total} </p>
                 {listeReservation.length === 0 && <p className="attente">Aucune réservation enregistrée.</p>}
                 {listeReservation.map(res => (
                   <div key={res.id} className="reservation">
