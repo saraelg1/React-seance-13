@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CarteLocalObjet } from "./CarteLocalObjet.jsx";
-import {useLocaux} from "./useLocaux.js"
+import {useLocaux} from "./useLocaux.js";
+import {useSelector} from "react-redux";
 
 import {Link} from 'react-router-dom';
 
@@ -11,11 +12,16 @@ export default function Catalogue(){
        const {locaux, chargement, erreur} = useLocaux("/locaux.json");
        const visibles = afficherLibres ? locaux.filter(l => l.disponible) : locaux;
 
+       // const listeReservation = useSelector(state => state.reservations);
+       // const nombre = listeReservation.length;
+
+       const nombreReservations = useSelector(state => state.reservations.length);
+
     return (<section aria-label="Catalogue des locaux">
             <div className="barre-catalogue">
               <div>
                   <h2>Notre catalogue</h2>
-                  <Link to="/reservations">Mes réservations</Link>
+                  <Link to="/reservations">Mes réservations ({nombreReservations})</Link>
                 {visibles.length===0 && (
                     <p>{chargement}</p>)}
 

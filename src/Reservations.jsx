@@ -13,6 +13,8 @@ export default function Reservations(){
         return somme + Number(r.total);
         },0);
 
+    const selectTotal = listeReservation.length;
+
     const renommage = {
         type: "rerservations/renommer",
         payload: {id: 102, nom : "Salma Benali"}
@@ -28,9 +30,7 @@ export default function Reservations(){
         };
 
     function suppressionClick(){
-            const resultat = reservationReducer(listeReservation, suppression);
-            console.log("avant "+listeReservation.length);
-            console.log("après "+resultat.length);
+            dispatch(suppression);
             }
 
     const ajouter = {
@@ -58,6 +58,7 @@ export default function Reservations(){
                     type="button"
                     onClick={ajouterClick}
                 > Ajouter</button>
+                <p> Nombre de réservations : {selectTotal} </p>
                 <p> Total des réservations : {total} </p>
                 {listeReservation.length === 0 && <p className="attente">Aucune réservation enregistrée.</p>}
                 {listeReservation.map(res => (

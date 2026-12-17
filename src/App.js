@@ -1,6 +1,7 @@
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import Catalogue from './Catalogue';
 import Reservations from './Reservations';
+import TestImmer from './TestImmer';
 import Disponibles from './Disponibles';
 import Detail from './Detail';
 import {useLocaux} from "./useLocaux.js"
@@ -24,6 +25,7 @@ const {reservations : listeReservation,
             <Route path="/" element={<Catalogue />} />
             <Route path="/reservations" element={<Reservations />} />
             <Route path="/disponibles" element={<Disponibles locaux={locaux}/>} />
+            <Route path="/testImmer" element={<TestImmer/>} />
             <Route path="/reservations/:id" element={<Detail reservations={listeReservation}/>} />
             <Route path="*" element={<p>Page introuvable</p>} />
           </Routes>
